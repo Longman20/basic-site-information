@@ -2,6 +2,8 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
+const PORT = process.env.PORT || 8080;
+
 const paths = {
   "/": "index.html",
   "/about": "about.html",
@@ -26,4 +28,4 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(8080, () => console.log("Running on port 8080"));
+server.listen(PORT, () => console.log(`Running on port ${PORT}`));
