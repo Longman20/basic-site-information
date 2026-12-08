@@ -1,4 +1,4 @@
-import http from "node:http";
+/*import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -28,4 +28,29 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => console.log(`Running on port ${PORT}`));
+server.listen(PORT, () => console.log(`Running on port ${PORT}`));*/
+
+import path from "node:path";
+import express from "express";
+const app = express();
+
+const PORT = process.env.PORT || 8080;
+
+const __dirname = import.meta.dirname;
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.get("/about", (req, res) => {
+  res.sendFile(path.join(__dirname, "about.html"));
+});
+
+app.get("/contact-me", (req, res) => {
+  res.sendFile(path.join(__dirname, "contact-me.html"));
+});
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(__dirname, "404.html"));
+});
+
+app.listen(PORT, () => console.log(`Running on port ${PORT}`));
