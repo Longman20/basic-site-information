@@ -30,6 +30,8 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => console.log(`Running on port ${PORT}`));*/
 
+/* Using EXPRESS here. */
+
 import path from "node:path";
 import express from "express";
 const app = express();
